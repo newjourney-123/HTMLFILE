@@ -3,9 +3,272 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Happy Diwali 🪔</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            background:
+                radial-gradient(circle at center, #3b145f 0%, #16082d 45%, #05020d 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        /* Stars */
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            from { opacity: 0.2; }
+            to { opacity: 1; }
+        }
+
+        /* Main Card */
+        .card {
+            position: relative;
+            text-align: center;
+            padding: 45px 60px;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,215,0,0.3);
+            box-shadow: 0 0 50px rgba(255,165,0,0.3);
+            z-index: 10;
+        }
+
+        .diya {
+            font-size: 90px;
+            animation: diyaGlow 1.2s infinite alternate;
+        }
+
+        @keyframes diyaGlow {
+            from {
+                filter: drop-shadow(0 0 5px orange);
+                transform: scale(1);
+            }
+            to {
+                filter: drop-shadow(0 0 35px gold);
+                transform: scale(1.08);
+            }
+        }
+
+        h1 {
+            margin-top: 15px;
+            font-size: 65px;
+            background: linear-gradient(90deg, #ffd700, #fff3a0, #ff9800);
+            -webkit-background-clip: text;
+            color: transparent;
+            animation: shine 3s infinite linear;
+        }
+
+        @keyframes shine {
+            0% { filter: brightness(1); }
+            50% { filter: brightness(1.8); }
+            100% { filter: brightness(1); }
+        }
+
+        p {
+            margin: 18px 0;
+            font-size: 21px;
+            color: #ffeec0;
+        }
+
+        button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            background: linear-gradient(45deg, #ff9800, #ffd700);
+            color: #3b1600;
+            box-shadow: 0 0 20px rgba(255,190,0,0.7);
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 35px gold;
+        }
+
+        /* Falling particles */
+        .particle {
+            position: absolute;
+            top: -10px;
+            width: 6px;
+            height: 6px;
+            background: gold;
+            border-radius: 50%;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        /* Fireworks */
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: gold;
+            animation: explode 1s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(30);
+                opacity: 0;
+                box-shadow:
+                    80px 0 gold,
+                    -80px 0 gold,
+                    0 80px orange,
+                    0 -80px yellow,
+                    55px 55px gold,
+                    -55px -55px orange,
+                    55px -55px yellow,
+                    -55px 55px gold;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .card {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+
+            h1 {
+                font-size: 42px;
+            }
+
+            .diya {
+                font-size: 70px;
+            }
+
+            p {
+                font-size: 16px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    Welcome to my ney journey 
+
+    <!-- Stars -->
+    <div class="star" style="left:10%; top:15%;"></div>
+    <div class="star" style="left:25%; top:30%;"></div>
+    <div class="star" style="left:80%; top:20%;"></div>
+    <div class="star" style="left:90%; top:50%;"></div>
+    <div class="star" style="left:15%; top:70%;"></div>
+    <div class="star" style="left:70%; top:75%;"></div>
+
+    <!-- Main Content -->
+    <div class="card">
+        <div class="diya">🪔</div>
+
+        <h1>✨ Happy Diwali ✨</h1>
+
+        <p>
+            May your life shine bright with happiness,<br>
+            success, peace and prosperity!
+        </p>
+
+        <button onclick="fireworks()">
+            🎆 Click for Fireworks 🎆
+        </button>
+    </div>
+
+    <script>
+
+        /* Falling particles */
+        for (let i = 0; i < 70; i++) {
+            let particle = document.createElement("div");
+
+            particle.className = "particle";
+
+            particle.style.left = Math.random() * 100 + "vw";
+            particle.style.animationDuration =
+                (3 + Math.random() * 5) + "s";
+
+            particle.style.animationDelay =
+                Math.random() * 5 + "s";
+
+            document.body.appendChild(particle);
+        }
+
+        /* Fireworks */
+        function fireworks() {
+
+            for (let i = 0; i < 12; i++) {
+
+                setTimeout(() => {
+
+                    let firework = document.createElement("div");
+
+                    firework.className = "firework";
+
+                    firework.style.left =
+                        (10 + Math.random() * 80) + "vw";
+
+                    firework.style.top =
+                        (10 + Math.random() * 70) + "vh";
+
+                    document.body.appendChild(firework);
+
+                    setTimeout(() => {
+                        firework.remove();
+                    }, 1000);
+
+                }, i * 250);
+            }
+        }
+
+        /* Automatic fireworks */
+        setInterval(() => {
+
+            let firework = document.createElement("div");
+
+            firework.className = "firework";
+
+            firework.style.left =
+                (10 + Math.random() * 80) + "vw";
+
+            firework.style.top =
+                (10 + Math.random() * 70) + "vh";
+
+            document.body.appendChild(firework);
+
+            setTimeout(() => {
+                firework.remove();
+            }, 1000);
+
+        }, 2500);
+
+    </script>
+
 </body>
 </html>
